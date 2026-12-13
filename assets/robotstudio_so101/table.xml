@@ -1,0 +1,28 @@
+<mujoco model="SO101 table">
+  <include file="so101.xml"/>
+  <visual>
+    <global offwidth="960" offheight="720" azimuth="135" elevation="-25"/>
+    <headlight diffuse=".62 .62 .62" ambient=".38 .38 .38" specular=".1 .1 .1"/>
+  </visual>
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1=".18 .26 .35" rgb2=".04 .08 .15" width="512" height="3072"/>
+    <texture type="2d" name="grid" builtin="checker" mark="edge" rgb1=".21 .29 .37" rgb2=".23 .31 .39" markrgb=".32 .41 .50" width="256" height="256"/>
+    <material name="mat" texture="grid" texuniform="true" texrepeat="10 10"/>
+  </asset>
+  <worldbody>
+    <light pos=".15 -.25 .8" dir="0 .2 -1" directional="true"/>
+    <camera name="overview" pos=".66 -.69 .53" xyaxes=".81 .586 0 -.25 .345 .904" fovy="34"/>
+    <geom name="table" type="box" pos=".14 0 -.025" size=".42 .42 .025" material="mat"/>
+    <geom name="red_zone" type="cylinder" size=".035 .0002" pos=".21 .125 .0001" rgba=".95 .22 .13 .6" contype="0" conaffinity="0"/>
+    <geom name="blue_zone" type="cylinder" size=".035 .0002" pos=".21 -.125 .0001" rgba=".12 .57 1 .6" contype="0" conaffinity="0"/>
+    <body name="red" pos=".22 -.03 .0201">
+      <freejoint name="red_free"/>
+      <geom name="red" type="box" size=".016 .016 .02" mass=".03" rgba=".95 .14 .08 1" solref=".01 1"/>
+    </body>
+    <body name="blue" pos=".24 .045 .0201">
+      <freejoint name="blue_free"/>
+      <geom name="blue" type="box" size=".016 .016 .02" mass=".03" rgba=".05 .42 .98 1" solref=".01 1"/>
+    </body>
+  </worldbody>
+</mujoco>
+

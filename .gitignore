@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+work/
+external/
+videos/
+results/*
+!results/final/
+!results/paired/
+*.zip
+.env
